@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Don't Trust Any Link — Interactive Lesson</title>
+  <style>
+    :root{--bg:#f7fbff;--card:#ffffff;--accent:#0b63d9;--danger:#d9534f;--muted:#6b7280}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;background:linear-gradient(180deg,var(--bg),#eef6ff);color:#0f1724}
+    .wrap{max-width:900px;margin:28px auto;padding:18px}
+    header{display:flex;align-items:center;gap:14px}
+    header h1{font-size:1.5rem;margin:0}
+    .card{background:var(--card);border-radius:12px;padding:16px;box-shadow:0 6px 18px rgba(11,99,217,0.06);margin-top:16px}
+    .links-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+    a.fake-link{display:block;padding:12px;border-radius:8px;text-decoration:none;background:#f1f7ff;color:var(--accent);font-weight:600;border:1px solid rgba(11,99,217,0.08)}
+    .hint{color:var(--muted);font-size:.95rem}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef6ff;color:var(--accent);font-weight:600;margin-right:8px}
+    .warning{color:var(--danger);font-weight:700}
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.5);visibility:hidden;opacity:0;transition:opacity .15s ease}
+    .modal.open{visibility:visible;opacity:1}
+    .modal .box{background:var(--card);padding:18px;border-radius:12px;max-width:520px;width:92%;box-shadow:0 12px 30px rgba(2,6,23,0.2)}
+    .url{font-family:monospace;background:#f3f4f6;padding:6px;border-radius:6px;display:inline-block;margin-top:8px}
+    .tips{margin-top:12px}
+    .tips li{margin-bottom:8px}
+    button{cursor:pointer}
+    .btn{border:0;padding:8px 12px;border-radius:8px;background:var(--accent);color:white;font-weight:700}
+    .btn.ghost{background:transparent;border:1px solid rgba(2,6,23,0.06);color:var(--muted)}
+    footer{font-size:.85rem;color:var(--muted);margin-top:18px}
+    .quiz{display:flex;flex-direction:column;gap:10px}
+    .quiz button{padding:10px;border-radius:8px;border:1px solid rgba(2,6,23,0.06);background:white;text-align:left}
+    .result{padding:10px;border-radius:8px;background:#f8fff6;border:1px solid #d1f3d9;color:#065f46}
+    @media (max-width:520px){header h1{font-size:1.2rem}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" aria-hidden><circle cx="12" cy="12" r="11" stroke="#0b63d9" stroke-width="1.5" fill="#e9f4ff"/><path d="M8 12h8M8 8h8M8 16h8" stroke="#0b63d9" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <h1>Don't Trust Any Link — Quick Interactive Lesson</h1>
+        <div class="hint">A short, practical guide for teens: learn to check links before you click.</div>
+      </div>
+    </header>
+
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <div class="pill">5 min</div>
+          <strong>Rule:</strong> <span class="hint">Always inspect a link before clicking. When in doubt—don't click.</span>
+        </div>
+        <div>
+          <button class="btn" id="showQuiz">Take 2-question quiz</button>
+        </div>
+      </div>
+
+      <hr style="margin:12px 0;border:none;border-top:1px solid #eef2ff">
+
+      <div class="links-grid">
+        <!-- Each link has data-real-url (what it really points to) and data-safe (yes/no) -->
+        <a href="#" class="fake-link" data-real-url="https://secure-bank.example/login" data-safe="no">Claim your bank refund</a>
+        <a href="#" class="fake-link" data-real-url="https://tinyurl.com/abc123" data-safe="no">Watch the viral video (short link)</a>
+        <a href="#" class="fake-link" data-real-url="https://youtube.com/watch?v=dQw4w9WgXcQ" data-safe="maybe">Funny music video</a>
+        <a href="#" class="fake-link" data-real-url="mailto:friend@example.com" data-safe="no">Open this attachment</a>
+        <a href="#" class="fake-link" data-real-url="https://yourschool-portal.example/login" data-safe="yes">School portal (official)</a>
+        <a href="#" class="fake-link" data-real-url="https://freegifts.example/lucky" data-safe="no">Get free gifts now!</a>
+      </div>
+
+      <div style="margin-top:14px" class="hint">Tip: Hover (or long-press on mobile) to preview where a link really goes. If the visible text and the URL don't match — it's risky.</div>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h3>Why some links are dangerous</h3>
+      <ul class="tips">
+        <li><strong>Phishing:</strong> Pages that look real (e.g., your bank) but steal passwords.</li>
+        <li><strong>Shortened links:</strong> Hide the real destination.</li>
+        <li><strong>Malicious downloads:</strong> Files that install malware on your device.</li>
+        <li><strong>Impersonation:</strong> Links sent from fake accounts pretending to be friends.</li>
+      </ul>
+      <div style="margin-top:12px">Quick checks before clicking:
+        <ol>
+          <li>Hover to see the real URL (or press and hold on phone).</li>
+          <li>Look for the domain name you expect (e.g., <span class="url">youtube.com</span>, not <span class="url">youtube.accounts-info.example</span>).</li>
+          <li>Prefer HTTPS and check for misspellings in the domain.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h3>Interactive: Click any example link</h3>
+      <div class="hint">We intercept clicks to show whether a link is safe and why.</div>
+
+      <div style="margin-top:12px">
+        <strong>Clicked link:</strong>
+        <div id="clickedInfo" class="url" style="display:inline-block;margin-left:8px">— none yet —</div>
+      </div>
+
+      <div id="advice" style="margin-top:12px"></div>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h3>Short Quiz / Practice</h3>
+      <div class="quiz">
+        <div><strong>Question 1:</strong> A friend sends a link to a "win a phone" site — what do you do?</div>
+        <div>
+          <button data-answer="a">A) Click immediately — it looks fun</button>
+          <button data-answer="b">B) Ask the friend if they actually sent it and check the real URL</button>
+          <button data-answer="c">C) Share it with others to help them win</button>
+        </div>
+
+        <div style="margin-top:8px"><strong>Question 2:</strong> You hover and the URL shows a different domain than the link text. You should:</div>
+        <div>
+          <button data-answer="d">D) Trust the text, not the URL</button>
+          <button data-answer="e">E) Don't click; ask and verify</button>
+        </div>
+
+        <div id="quizResult" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Want a printable handout or a version with your church/school logo? I can adapt this page.</div>
+      <div style="margin-top:6px">Short Bible reminder: <em>Proverbs 22:3 — "The prudent see danger and take refuge"</em>.</div>
+    </footer>
+  </div>
+
+  <!-- Modal shown when user clicks a link -->
+  <div class="modal" id="modal">
+    <div class="box">
+      <h3 id="modalTitle">Link safety check</h3>
+      <div id="modalUrl" class="url">https://...</div>
+      <p id="modalMessage" style="margin-top:10px"></p>
+
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button class="btn" id="closeModal">Okay, don't click</button>
+        <button class="btn ghost" id="proceed" style="display:none">Proceed anyway</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Helper: simplify domain extraction
+    function extractDomain(url){
+      try{
+        const u = new URL(url);
+        return u.hostname.replace('www.','');
+      }catch(e){
+        // maybe it's a mailto or malformed
+        if(url.startsWith('mailto:')) return url;
+        return url;
+      }
+    }
+
+    // Link click interception
+    document.querySelectorAll('.fake-link').forEach(a=>{
+      a.addEventListener('click', function(ev){
+        ev.preventDefault();
+        const real = a.getAttribute('data-real-url') || a.href;
+        const safe = a.getAttribute('data-safe') || 'no';
+        const clickedInfo = document.getElementById('clickedInfo');
+        clickedInfo.textContent = real;
+
+        const modal = document.getElementById('modal');
+        const modalUrl = document.getElementById('modalUrl');
+        const modalMessage = document.getElementById('modalMessage');
+        const proceed = document.getElementById('proceed');
+
+        modalUrl.textContent = real;
+        proceed.style.display = 'none';
+
+        // Build helpful explanation
+        const domain = extractDomain(real);
+        let msg = '';
+
+        if(safe === 'yes'){
+          msg = `This link looks like it points to an official site (${domain}). Still: check the address carefully and make sure you expected it.`;
+          proceed.style.display = 'inline-block';
+        } else if(safe === 'maybe'){
+          msg = `This link might be okay but check the domain: ${domain}. If you didn't expect the link, ask first.`;
+          proceed.style.display = 'inline-block';
+        } else {
+          // unsafe
+          msg = `This link is risky. It points to: ${domain}. Possible problems: phishing, shortened link, or a fake site. Do NOT enter passwords or personal info.`;
+        }
+
+        modalMessage.textContent = msg;
+        modal.classList.add('open');
+
+        // If user decides to proceed anyway, open in new tab
+        proceed.onclick = ()=>{
+          window.open(real, '_blank', 'noopener');
+          modal.classList.remove('open');
+        }
+      });
+
+      // Show URL preview on hover (desktop) via title attribute
+      const realUrl = a.getAttribute('data-real-url') || a.href;
+      a.setAttribute('title', realUrl + " — hover to preview the real destination");
+    });
+
+    document.getElementById('closeModal').addEventListener('click', ()=>{
+      document.getElementById('modal').classList.remove('open');
+    });
+
+    // Quiz logic
+    const answers = {'a':'wrong','b':'right','c':'wrong','d':'wrong','e':'right'};
+    document.querySelectorAll('.quiz button').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const ans = btn.getAttribute('data-answer');
+        const out = document.getElementById('quizResult');
+        if(answers[ans] === 'right'){
+          out.innerHTML = '<div class="result">Good job — that is the safe choice. Ask and verify before clicking.</div>';
+        } else {
+          out.innerHTML = '<div class="result" style="background:#fff4f4;border-color:#ffd6d6;color:#7a1f1f">Not quite — that could be risky. Ask a trusted adult and check the URL.</div>';
+        }
+      });
+    });
+
+    // Quick 'showQuiz' scroll
+    document.getElementById('showQuiz').addEventListener('click', ()=>{
+      document.querySelector('.quiz').scrollIntoView({behavior:'smooth'});
+    });
+
+    // Mobile tip: long-press instructions
+    // (we can't force long-press on all devices; this is a teaching page)
+  </script>
+</body>
+</html>
